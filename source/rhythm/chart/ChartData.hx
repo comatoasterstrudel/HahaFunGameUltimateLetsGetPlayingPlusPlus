@@ -22,6 +22,7 @@ class ChartData extends CtJsonLoader
                         type: "NORMAL"
                     });
                 }
+                return;
             }
         }
 
@@ -38,6 +39,7 @@ class ChartData extends CtJsonLoader
                         });
                     }
                 }
+                return;
             }
         }
     }

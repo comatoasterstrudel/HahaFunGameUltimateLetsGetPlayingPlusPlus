@@ -64,7 +64,8 @@ class MenuState extends FlxState
     function initMenu():Void{
         menuManager = new CtMenuManager();
 
-        var cursor = new CtSprite().createColorBlock(20, 20, FlxColor.BLACK);
+        var cursor = new CtSprite().createColorBlock(20, 20, FlxColor.TRANSPARENT);
+        FlxSpriteUtil.drawCircle(cursor, -1, -1, -1, FlxColor.BLACK);
         add(cursor);
 
         menuManager.addCursor(cursor, 20, true, true);

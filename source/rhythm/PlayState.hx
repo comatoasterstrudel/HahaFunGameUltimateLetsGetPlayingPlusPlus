@@ -49,11 +49,7 @@ class PlayState extends FlxState
 
 		if(status == PLAYING){
 			if(CtControls.checkInput("back", JUSTPRESSED)){
-				status = READY;
-				songAudio.stop();
-				transition.tranIn(1, function():Void{
-					FlxG.switchState(()->new MenuState());
-				});
+				leaveSong();
 			} else {
 				handleInput();
 			}
@@ -81,7 +77,9 @@ class PlayState extends FlxState
 
 			CtUtil.centerSpriteOnSprite(noteSprite, receptor, true, false);
 	
-			noteSprite.y = (receptor.y - (songAudio.time - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(1, 2)));
+			var speed = 2;
+
+			noteSprite.y = (receptor.y - (songAudio.time - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(speed, 2)));
 
 			if(noteSprite.isOnScreen() && !noteSprite.pressed) noteSprite.revive(); else noteSprite.kill();
 		}
@@ -179,6 +177,9 @@ class PlayState extends FlxState
 
 		// Load audio
 		songAudio = CtSound.loadEmbedded('assets/rhythm/songs/${song}/song.ogg');
+		songAudio.onComplete = function():Void{
+			leaveSong();
+		};
 		FlxG.sound.list.add(songAudio);
 
 		// Load notes
@@ -223,6 +224,14 @@ class PlayState extends FlxState
 		new FlxTimer().start(Constants.startTimer, function(f):Void{
 			status = PLAYING;
 			songAudio.play();
+		});
+	}
+
+	function leaveSong():Void{
+		status = READY;
+		songAudio.stop();
+		transition.tranIn(1, function():Void{
+			FlxG.switchState(()->new MenuState());
 		});
 	}
 } 

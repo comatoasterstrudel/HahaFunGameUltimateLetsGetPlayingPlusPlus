@@ -21,6 +21,7 @@ import flixel.system.FlxAssets.FlxShader;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
+import flixel.util.FlxSpriteUtil;
 import menu.MenuState;
 import menu.Transtition;
 import openfl.display.Sprite;

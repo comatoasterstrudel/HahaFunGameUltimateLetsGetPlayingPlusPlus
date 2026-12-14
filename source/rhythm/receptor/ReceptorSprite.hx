@@ -5,6 +5,8 @@ class ReceptorSprite extends CtSprite
     public function new(lane:Int):Void{
         super(0, 50);
 
-        createColorBlock(30, 30, FlxColor.GRAY);
+        createColorBlock(60, 60, FlxColor.TRANSPARENT);
+
+        FlxSpriteUtil.drawCircle(this, -1, -1, -1, FlxColor.GRAY);
     }
 }
