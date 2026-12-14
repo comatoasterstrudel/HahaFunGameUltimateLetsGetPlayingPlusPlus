@@ -95,7 +95,7 @@ class MenuState extends FlxState
 
         var i:Int = 2;
 
-        for(song in ["test", "antonymph", "stresspicomix"]){
+        for(song in ["test", "antonymph", "stresspicomix", "2hot"]){
             menuOptions.push([{sprite: addText(song, i), cursorDirection: LEFT, clickFunction: function(f):Void{
                 menuManager.disable();
 

@@ -84,7 +84,7 @@ class PlayState extends FlxState
 	
 			var speed = 2;
 
-			noteSprite.y = (receptor.y - ((visualTime - songDelay) - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(speed, 2)));
+			noteSprite.y = (receptor.y - ((songAudio.time - songDelay) - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(speed, 2)));
 
 			if(noteSprite.isOnScreen() && !noteSprite.pressed) noteSprite.revive(); else noteSprite.kill();
 		}
