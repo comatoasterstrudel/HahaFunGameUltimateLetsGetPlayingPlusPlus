@@ -1,5 +1,6 @@
 package rhythm;
 
+import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.util.FlxTimer;
 import rhythm.chart.ChartData;
 import rhythm.rating.RatingText;
@@ -15,6 +16,7 @@ class PlayState extends FlxState
 	var receptors:Receptors;
 	var noteGroup:FlxTypedSpriteGroup<NoteSprite>;
 	var ratingText:RatingText;
+	var sparkles:FlxTypedGroup<Sparkle>;
 
 	// Audio for current song
 	var songAudio:FlxSound;
@@ -103,7 +105,7 @@ class PlayState extends FlxState
 			if(pureTime <= -Constants.hitWindow){
 				noteSpr.pressed = true;
 				noteSpr.kill();
-				doRating(MISS);
+				doRating(MISS, receptors.receptors[note.lane]);
 			}
 		}
 
@@ -137,7 +139,7 @@ class PlayState extends FlxState
 
 					for(rating => ratingData in Constants.ratings){
 						if(curRating != null && percent > ratingData.percent){
-							doRating(curRating);
+							doRating(curRating, receptors.receptors[closestNote.lane]);
 							break;
 						}
 						curRating = rating;
@@ -155,10 +157,19 @@ class PlayState extends FlxState
 		return null;
 	}
 
-	function doRating(rating:Rating):Void{
+	function doRating(rating:Rating, receptor:ReceptorSprite):Void{
 		var ratingData:RatingData = Constants.ratings.get(rating);
 
 		ratingText.doAnim(ratingData.text);
+
+		if(rating == AMAZING){
+			var sparkle = sparkles.recycle(Sparkle.new);
+			sparkles.add(sparkle);
+
+			if(sparkle == null) trace("agh!");
+
+			sparkle.play(receptor);
+		}
 	}
 
 	/**
@@ -205,6 +216,9 @@ class PlayState extends FlxState
 		// Make rating text
 		ratingText = new RatingText();
 		add(ratingText);
+
+		sparkles = new FlxTypedGroup<Sparkle>();
+		add(sparkles);
 
 		// Finish up, make transition and make ready screen
 

@@ -32,3 +32,4 @@ import rhythm.rating.Rating;
 import rhythm.rating.RatingData;
 import rhythm.receptor.ReceptorSprite;
 import rhythm.receptor.Receptors;
+import rhythm.sparkle.Sparkle;
