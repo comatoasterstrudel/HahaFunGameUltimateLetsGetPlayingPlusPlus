@@ -6,6 +6,16 @@ class Constants
 
     public static final font:String = "assets/font/OSPixelSans.ttf";
 
+    public static final ratingTime:Float = 2;
+    
     // RULES
+    public static final ratings:Map<Rating, RatingData> = [
+        AMAZING => {percent: 1, text: "AMAZING!!"},
+        GOOD => {percent: .85, text: "GOOD"},
+        BAD => {percent: .65, text: "BAD"},
+        TERRIBLE => {percent: 0, text: "TERRIBLE.."},
+        MISS => {percent: -1, text: "MISS.."}
+    ];
+
     public static final hitWindow:Float = 150; // in ms
 }

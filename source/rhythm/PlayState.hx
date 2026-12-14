@@ -1,5 +1,7 @@
 package rhythm;
 
+import rhythm.rating.RatingText;
+
 class PlayState extends FlxState
 {
 	var status:PlayStatus;
@@ -10,6 +12,7 @@ class PlayState extends FlxState
 	// UI STUFF
 	var receptors:Receptors;
 	var noteGroup:FlxTypedSpriteGroup<NoteSprite>;
+	var ratingText:RatingText;
 
 	// Audio for current song
 	var songAudio:FlxSound;
@@ -64,11 +67,27 @@ class PlayState extends FlxState
 	 * Handles input and pressing notes and all that !! ^^
 	 **/
 	function handleInput():Void{
+		var curTime:Float = songAudio.time;
+
+		// CHECK MISSED NOTES
+		for(note in notes){
+			var noteSpr = getNoteSpriteFromNote(note);
+
+			if(noteSpr.pressed) continue;
+			
+			var pureTime = note.time - curTime;
+
+			if(pureTime <= -Constants.hitWindow){
+				noteSpr.pressed = true;
+				noteSpr.kill();
+				doRating(MISS);
+			}
+		}
+
+		// CHECK PRESSED NOTES
 		for(lane in 0...Constants.lanes){
 			if(CtControls.checkInput('lane${lane}', JUSTPRESSED)){
 				//find notes in range
-				var curTime:Float = songAudio.time;
-
 				var notesInLane:Array<Note> = notesPerLane.get(lane);
 
 				var closestNote:Note = null;
@@ -76,7 +95,7 @@ class PlayState extends FlxState
 				for(note in notesInLane){
 					var noteSpr = getNoteSpriteFromNote(note);
 
-					if(!noteSpr.alive) continue;
+					if(noteSpr.pressed || !noteSpr.alive) continue;
 
 					var pureTime = Math.abs(note.time - curTime);
 					
@@ -88,6 +107,19 @@ class PlayState extends FlxState
 				if(closestNote != null){
 					var noteSpr = getNoteSpriteFromNote(closestNote);
 					noteSpr.pressed = true;
+
+					var curRating:Rating = null;
+
+					var percent = FlxMath.bound(1 - (Math.abs(closestNote.time - curTime) / Constants.hitWindow), 0, 1);
+
+					for(rating => ratingData in Constants.ratings){
+						if(curRating != null && percent > ratingData.percent){
+							doRating(curRating);
+							break;
+						}
+						curRating = rating;
+					}
+					
 				}
 			}	
 		}
@@ -98,6 +130,12 @@ class PlayState extends FlxState
 			if(noteSprite.note == note) return noteSprite;
 		}
 		return null;
+	}
+
+	function doRating(rating:Rating):Void{
+		var ratingData:RatingData = Constants.ratings.get(rating);
+
+		ratingText.doAnim(ratingData.text);
 	}
 
 	/**
@@ -146,6 +184,10 @@ class PlayState extends FlxState
 		}
 
 		positionNoteSprites();
+
+		// Make rating text
+		ratingText = new RatingText();
+		add(ratingText);
 
 		// Finish up and make ready screen
 		readyScreen = new ReadyScreen(function():Void{

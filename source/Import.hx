@@ -17,6 +17,8 @@ import openfl.display.Sprite;
 import rhythm.PlayState;
 import rhythm.note.Note;
 import rhythm.note.NoteSprite;
+import rhythm.rating.Rating;
+import rhythm.rating.RatingData;
 import rhythm.ready.ReadyScreen;
 import rhythm.receptor.ReceptorSprite;
 import rhythm.receptor.Receptors;
