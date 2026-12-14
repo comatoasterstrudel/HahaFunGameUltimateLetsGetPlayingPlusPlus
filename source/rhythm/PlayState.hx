@@ -1,9 +1,6 @@
 package rhythm;
 
-import flixel.group.FlxGroup.FlxTypedGroup;
-import flixel.util.FlxTimer;
-import rhythm.chart.ChartData;
-import rhythm.rating.RatingText;
+import rhythm.receptorbg.ReceptorBg;
 
 class PlayState extends FlxState
 {
@@ -13,6 +10,7 @@ class PlayState extends FlxState
 	var song:String;
 
 	// UI STUFF
+	var receptorBg:ReceptorBg;
 	var receptors:Receptors;
 	var noteGroup:FlxTypedSpriteGroup<NoteSprite>;
 	var ratingText:RatingText;
@@ -20,6 +18,9 @@ class PlayState extends FlxState
 
 	// Audio for current song
 	var songAudio:FlxSound;
+	var songDelay:Float = Constants.startTimer * 1000;
+	var visualTime:Float = 0;
+	var songTween:FlxTween;
 
 	// Notes for the song
 	var notes:Array<Note>;
@@ -28,8 +29,10 @@ class PlayState extends FlxState
 	//cameras and transition
     var mainCamera:CtCamera;
     var topCamera:CtCamera;
-
 	var transition:Transition;
+
+	// Combo
+	var combo:Int = 0;
 
 	public function new(?song:Null<String>):Void{
 		super();
@@ -62,7 +65,7 @@ class PlayState extends FlxState
 
 	function initCameras():Void{
 		mainCamera = new CtCamera();
-        mainCamera.bgColor = FlxColor.WHITE;
+        mainCamera.bgColor = FlxColor.GRAY.getLightened(.5);
         FlxG.cameras.add(mainCamera, true);
 
         topCamera = new CtCamera();
@@ -81,7 +84,7 @@ class PlayState extends FlxState
 	
 			var speed = 2;
 
-			noteSprite.y = (receptor.y - (songAudio.time - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(speed, 2)));
+			noteSprite.y = (receptor.y - ((visualTime - songDelay) - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(speed, 2)));
 
 			if(noteSprite.isOnScreen() && !noteSprite.pressed) noteSprite.revive(); else noteSprite.kill();
 		}
@@ -91,8 +94,8 @@ class PlayState extends FlxState
 	 * MOST IMPORTANT FUNCTION!!
 	 * Handles input and pressing notes and all that !! ^^
 	 **/
-	function handleInput():Void{
-		var curTime:Float = songAudio.time;
+	function handleInput():Void{		
+		var curTime:Float = songAudio.time - songDelay;
 
 		// CHECK MISSED NOTES
 		for(note in notes){
@@ -160,16 +163,20 @@ class PlayState extends FlxState
 	function doRating(rating:Rating, receptor:ReceptorSprite):Void{
 		var ratingData:RatingData = Constants.ratings.get(rating);
 
-		ratingText.doAnim(ratingData.text);
-
 		if(rating == AMAZING){
 			var sparkle = sparkles.recycle(Sparkle.new);
 			sparkles.add(sparkle);
 
-			if(sparkle == null) trace("agh!");
-
 			sparkle.play(receptor);
+		} 
+		
+		if(rating == MISS || rating == BAD || rating == TERRIBLE){
+			combo = 0;
+		} else {
+			combo ++;
 		}
+
+		ratingText.doAnim(ratingData.text + '\nx ${combo}');
 	}
 
 	/**
@@ -180,6 +187,9 @@ class PlayState extends FlxState
 		status = LOADING;
 
 		// Make UI
+		receptorBg = new ReceptorBg(FlxG.width / 2, 400, FlxColor.WHITE);
+		add(receptorBg);
+
 		receptors = new Receptors(4);
 		add(receptors);
 
@@ -232,22 +242,25 @@ class PlayState extends FlxState
         add(transition);
 
 		transition.tranOut(1, function():Void{
-			startSong();
-			
-			// Done!
-			status = READY;
+			startSong();			
         });
 	}
 
 	function startSong():Void{
+		FlxTween.tween(this, {songDelay: 0}, Constants.startTimer);
+
+		status = PLAYING;
+
 		new FlxTimer().start(Constants.startTimer, function(f):Void{
-			status = PLAYING;
 			songAudio.play();
+
+			songTween = FlxTween.tween(this, {visualTime: songAudio.length}, songAudio.length / 1000);
 		});
 	}
 
 	function leaveSong():Void{
 		status = READY;
+		songTween.cancel();
 		songAudio.stop();
 		transition.tranIn(1, function():Void{
 			FlxG.switchState(()->new MenuState());

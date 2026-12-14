@@ -7,6 +7,7 @@ class ReceptorSprite extends CtSprite
 
         createColorBlock(60, 60, FlxColor.TRANSPARENT);
 
-        FlxSpriteUtil.drawCircle(this, -1, -1, -1, FlxColor.GRAY);
+        FlxSpriteUtil.drawCircle(this, -1, -1, -1, FlxColor.GRAY.getDarkened(.7));
+        FlxSpriteUtil.drawCircle(this, -1, -1, 25, FlxColor.WHITE);
     }
 }

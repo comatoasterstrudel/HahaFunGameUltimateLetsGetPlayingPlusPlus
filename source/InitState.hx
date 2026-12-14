@@ -1,9 +1,16 @@
 package;
 
+
+
 class InitState extends FlxState
 {
     override function create(){
         super.create();
+
+        openfl.ui.Mouse.hide();
+        FlxG.mouse.visible = false;
+        
+        FlxG.autoPause = false;
 
         initControls();
 

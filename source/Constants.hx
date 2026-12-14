@@ -8,7 +8,7 @@ class Constants
 
     public static final ratingTime:Float = 2;
     
-    public static final startTimer:Float = 1;
+    public static final startTimer:Float = 1.5;
 
     // RULES
     public static final ratings:Map<Rating, RatingData> = [

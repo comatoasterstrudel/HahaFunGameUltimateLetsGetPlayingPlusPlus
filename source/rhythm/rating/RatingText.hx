@@ -11,10 +11,12 @@ class RatingText extends FlxSpriteGroup
         super();
 
         bg = new CtSprite().createColorBlock(50, 50, FlxColor.BLACK);
+        bg.visible = false;
         add(bg);
 
         text = new CtText();
-        text.setFormat(Constants.font, 20, FlxColor.WHITE);
+        text.setFormat(Constants.font, 30, FlxColor.WHITE, CENTER, OUTLINE, FlxColor.BLACK);
+        text.borderSize = 4;
         text.lerpManager.lerpScaleX = true;
         text.lerpManager.lerpScaleY = true;
         text.lerpManager.targetScale.set(1,1);
@@ -40,7 +42,6 @@ class RatingText extends FlxSpriteGroup
         text.updateHitbox();
 
         text.screenCenter();
-        text.y += 200;
         
         bg.setGraphicSize(text.width + 10, text.height + 10);
         

@@ -1,5 +1,7 @@
 package menu;
 
+import rhythm.receptorbg.ReceptorBg;
+
 class MenuState extends FlxState
 {
     var menuManager:CtMenuManager;
@@ -7,8 +9,7 @@ class MenuState extends FlxState
     var texts:Array<CtText> = [];
 
     var logo:CtSprite;
-    var bgDark:CtSprite;
-    var bgNotch:FlxBackdrop;
+    var bg:ReceptorBg;
 
     var transition:Transition;
 
@@ -34,15 +35,8 @@ class MenuState extends FlxState
         logo.x = FlxG.width - logo.width - 200;
         add(logo);
 
-        bgDark = new CtSprite().createColorBlock(400, FlxG.height, FlxColor.BLACK);
-        bgDark.alpha = .3;
-        add(bgDark);
-
-        bgNotch = new FlxBackdrop("assets/menu/notch.png", Y);
-        bgNotch.x = bgDark.x + bgDark.width;
-        bgNotch.velocity.y = 30;
-        bgNotch.alpha = .3;
-        add(bgNotch);
+        bg = new ReceptorBg(0, 950, FlxColor.GRAY.getLightened(.5));
+        add(bg);
         
         initMenu();
 
@@ -80,9 +74,11 @@ class MenuState extends FlxState
             addSongsMenu();    
         }}]);
 
+        #if windows
         menuOptions.push([{sprite: addText("quit", 2), cursorDirection: LEFT, clickFunction: function(f):Void{
             Sys.exit(1);
         }}]);
+        #end
 
         menuManager.setMenuOptions(menuOptions);
         menuManager.enable();
@@ -127,6 +123,7 @@ class MenuState extends FlxState
     {
         var text = new CtText(60, i * 80, text);
         text.setFormat(Constants.font, 30, FlxColor.BLACK);
+        text.x = bg.bg.x + (bg.bg.width / 2 + ((bg.bg.width / 2) / 2)) - text.width / 2;
         add(text);
 
         texts.push(text);
