@@ -1,0 +1,171 @@
+{
+	"bgm": "song.ogg",
+	"bpm": "131.99",
+	"offset": "0",
+	"charts": [
+		{
+			"uuid": "cd8aed3e-8a80-4e19-a039-7ed7e9ece574",
+			"name": "Chart",
+			"laneCount": 4,
+			"notes": [
+				{
+					"uuid": "297bf427-2b91-4b12-a3a7-d49914b8fcba",
+					"songPos": 28941.58799909084,
+					"beat": 63.66667,
+					"lane": 1
+				},
+				{
+					"uuid": "3c2f2c32-2244-4bf0-9e3e-0b4460bcb74c",
+					"songPos": 29093.113114629894,
+					"beat": 64,
+					"lane": 1
+				},
+				{
+					"uuid": "398e2e30-45d8-4fd1-b1bc-c9c59caf2e51",
+					"songPos": 29244.638230168952,
+					"beat": 64.33333,
+					"lane": 1
+				},
+				{
+					"uuid": "eda50515-c61a-47e7-8201-85dbf0ba3c5f",
+					"songPos": 29547.693007045986,
+					"beat": 65,
+					"lane": 2
+				},
+				{
+					"uuid": "f3be5cc4-56e6-41bc-bce4-5c039eb184b6",
+					"songPos": 30002.272899462077,
+					"beat": 66,
+					"lane": 1
+				},
+				{
+					"uuid": "532b4c46-f2d1-47e7-905a-81dd5229e605",
+					"songPos": 30305.32767633911,
+					"beat": 66.66667,
+					"lane": 3
+				},
+				{
+					"uuid": "47db58e7-e38c-47f9-b41f-685104411c8d",
+					"songPos": 30456.85279187817,
+					"beat": 67,
+					"lane": 1
+				},
+				{
+					"uuid": "b64ba445-3db7-490a-8996-dc20c21af456",
+					"songPos": 30608.377907417227,
+					"beat": 67.33333,
+					"lane": 2
+				},
+				{
+					"uuid": "51542374-0aca-4988-b7ff-03e10d48750a",
+					"songPos": 30911.43268429426,
+					"beat": 68,
+					"lane": 4
+				},
+				{
+					"uuid": "27d76219-c4f0-47ae-b991-a8fe0b295359",
+					"songPos": 31062.957799833322,
+					"beat": 68.33333,
+					"lane": 3
+				},
+				{
+					"uuid": "5394946c-e7fe-404a-b6c2-8a922174edeb",
+					"songPos": 31366.012576710356,
+					"beat": 69,
+					"lane": 1
+				},
+				{
+					"uuid": "aec1b306-5108-420a-b817-406936d3b074",
+					"songPos": 31669.06735358739,
+					"beat": 69.66667,
+					"lane": 2
+				},
+				{
+					"uuid": "6ac7af5d-aa78-453b-8f43-10f26b654c0e",
+					"songPos": 32123.647246003486,
+					"beat": 70.66667,
+					"lane": 1
+				},
+				{
+					"uuid": "ca38b080-cba6-4bb2-8934-8a40eec85af8",
+					"songPos": 32275.17236154254,
+					"beat": 71,
+					"lane": 2
+				},
+				{
+					"uuid": "63e6fcf1-2fa6-4d89-9d30-cbd7b59e0f18",
+					"songPos": 32729.75225395863,
+					"beat": 72,
+					"lane": 4
+				},
+				{
+					"uuid": "b4da8df3-03fd-43d7-b7fa-477960a4cf97",
+					"songPos": 32729.75225395863,
+					"beat": 72,
+					"lane": 3
+				},
+				{
+					"uuid": "ad307778-84e2-4858-b0cd-31d34da1982a",
+					"songPos": 33184.33214637472,
+					"beat": 73,
+					"lane": 1
+				},
+				{
+					"uuid": "bcba1c90-08a4-41c3-ac2c-014cb6dbb10a",
+					"songPos": 33638.91203879082,
+					"beat": 74,
+					"lane": 2
+				},
+				{
+					"uuid": "dd8e28e1-5ee6-4fff-80f0-2d9324f47006",
+					"songPos": 33941.96681566785,
+					"beat": 74.66667,
+					"lane": 1
+				},
+				{
+					"uuid": "110046c3-ecea-4dae-a454-428c5bf92e1a",
+					"songPos": 34093.49193120691,
+					"beat": 75,
+					"lane": 2
+				},
+				{
+					"uuid": "9b0f88fc-ef35-4292-acee-d2731cc93617",
+					"songPos": 34396.546708083944,
+					"beat": 75.66667,
+					"lane": 3
+				},
+				{
+					"uuid": "b6bfd9f7-8d1b-41d7-95b6-bfd4039e7769",
+					"songPos": 34548.071823623,
+					"beat": 76,
+					"lane": 1
+				},
+				{
+					"uuid": "d52aa48a-1a19-41e8-8da2-8bfbcc7fc15c",
+					"songPos": 34851.126600500036,
+					"beat": 76.66667,
+					"lane": 2
+				},
+				{
+					"uuid": "c4693a07-8a52-4543-b633-381091ade849",
+					"songPos": 35154.176831578145,
+					"beat": 77.33333,
+					"lane": 3
+				},
+				{
+					"uuid": "8117a6ed-6d01-42cf-8e8d-bdd0f3b5c175",
+					"songPos": 35305.70649291613,
+					"beat": 77.66667,
+					"lane": 2
+				},
+				{
+					"uuid": "9a66105d-3d6f-4978-b76d-25860138408b",
+					"songPos": 35305.70649291613,
+					"beat": 77.66667,
+					"lane": 1
+				}
+			],
+			"links": []
+		}
+	]
+}

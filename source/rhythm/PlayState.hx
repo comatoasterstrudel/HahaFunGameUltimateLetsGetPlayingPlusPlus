@@ -1,5 +1,6 @@
 package rhythm;
 
+import rhythm.chart.ChartData;
 import rhythm.rating.RatingText;
 
 class PlayState extends FlxState
@@ -158,16 +159,8 @@ class PlayState extends FlxState
 
 		// Load notes
 		
-		//placeholder chart maker
-		notes = [];
-		var lane:Int = 0;
-		for(i in 0...300){
-			notes.push({time: 400 * i, lane: lane, type: "NORMAL"});
-			lane ++;
-			if(lane >= Constants.lanes){
-				lane = 0;
-			}
-		}
+		var chart = new ChartData(song);
+		notes = chart.notes ?? ChartData.generatePlaceholderChart();
 
 		notesPerLane = [];
 

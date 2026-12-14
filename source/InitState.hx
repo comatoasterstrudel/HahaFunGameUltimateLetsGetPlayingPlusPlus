@@ -13,6 +13,6 @@ class InitState extends FlxState
         CtControls.registerControl({id: "accept", inputKey: [FlxKey.ENTER, FlxKey.SPACE]});
 
         // switch to playstate, heh.
-        FlxG.switchState(()->new PlayState("test"));
+        FlxG.switchState(()->new PlayState("antonymph"));
     }
 }
