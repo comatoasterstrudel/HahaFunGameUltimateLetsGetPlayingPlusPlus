@@ -9,160 +9,142 @@
 			"laneCount": 4,
 			"notes": [
 				{
-					"uuid": "297bf427-2b91-4b12-a3a7-d49914b8fcba",
-					"songPos": 28941.58799909084,
-					"beat": 63.66667,
+					"uuid": "7a1a7c37-94fd-40de-b699-ee5135ab5d13",
+					"songPos": 0,
+					"beat": 0,
 					"lane": 1
 				},
 				{
-					"uuid": "3c2f2c32-2244-4bf0-9e3e-0b4460bcb74c",
-					"songPos": 29093.113114629894,
-					"beat": 64,
+					"uuid": "1848f48c-5753-403d-abc7-334c4f275780",
+					"songPos": 340.9349193120691,
+					"beat": 0.75,
 					"lane": 1
 				},
 				{
-					"uuid": "398e2e30-45d8-4fd1-b1bc-c9c59caf2e51",
-					"songPos": 29244.638230168952,
-					"beat": 64.33333,
+					"uuid": "875ae28f-b24b-40d7-b022-96bdad1b4b45",
+					"songPos": 681.8698386241382,
+					"beat": 1.5,
 					"lane": 1
 				},
 				{
-					"uuid": "eda50515-c61a-47e7-8201-85dbf0ba3c5f",
-					"songPos": 29547.693007045986,
-					"beat": 65,
+					"uuid": "68abb851-8843-4615-a3eb-fb3261ed65e4",
+					"songPos": 1022.8047579362072,
+					"beat": 2.25,
+					"lane": 1
+				},
+				{
+					"uuid": "6ceb63bc-a868-47b8-975f-a38a42374592",
+					"songPos": 1363.7396772482764,
+					"beat": 3,
 					"lane": 2
 				},
 				{
-					"uuid": "f3be5cc4-56e6-41bc-bce4-5c039eb184b6",
-					"songPos": 30002.272899462077,
-					"beat": 66,
-					"lane": 1
-				},
-				{
-					"uuid": "532b4c46-f2d1-47e7-905a-81dd5229e605",
-					"songPos": 30305.32767633911,
-					"beat": 66.66667,
-					"lane": 3
-				},
-				{
-					"uuid": "47db58e7-e38c-47f9-b41f-685104411c8d",
-					"songPos": 30456.85279187817,
-					"beat": 67,
-					"lane": 1
-				},
-				{
-					"uuid": "b64ba445-3db7-490a-8996-dc20c21af456",
-					"songPos": 30608.377907417227,
-					"beat": 67.33333,
-					"lane": 2
-				},
-				{
-					"uuid": "51542374-0aca-4988-b7ff-03e10d48750a",
-					"songPos": 30911.43268429426,
-					"beat": 68,
+					"uuid": "7787c274-9656-41c4-bbbb-0719ce6dabf3",
+					"songPos": 1591.0296234563223,
+					"beat": 3.5,
 					"lane": 4
 				},
 				{
-					"uuid": "27d76219-c4f0-47ae-b991-a8fe0b295359",
-					"songPos": 31062.957799833322,
-					"beat": 68.33333,
+					"uuid": "0276be00-f3dd-4d55-9cdd-6ee02e91f591",
+					"songPos": 1818.3195696643684,
+					"beat": 4,
 					"lane": 3
 				},
 				{
-					"uuid": "5394946c-e7fe-404a-b6c2-8a922174edeb",
-					"songPos": 31366.012576710356,
-					"beat": 69,
+					"uuid": "8164b2f4-bdb2-494f-a462-bfa0c16c1ee9",
+					"songPos": 2159.2544889764376,
+					"beat": 4.75,
+					"lane": 3
+				},
+				{
+					"uuid": "d3952927-e5cc-4951-84be-124223e75533",
+					"songPos": 2500.1894082885065,
+					"beat": 5.5,
 					"lane": 1
 				},
 				{
-					"uuid": "aec1b306-5108-420a-b817-406936d3b074",
-					"songPos": 31669.06735358739,
-					"beat": 69.66667,
-					"lane": 2
-				},
-				{
-					"uuid": "6ac7af5d-aa78-453b-8f43-10f26b654c0e",
-					"songPos": 32123.647246003486,
-					"beat": 70.66667,
+					"uuid": "4fb1c1c1-354b-4d8e-ad06-aba0854710b0",
+					"songPos": 2841.1243276005757,
+					"beat": 6.25,
 					"lane": 1
 				},
 				{
-					"uuid": "ca38b080-cba6-4bb2-8934-8a40eec85af8",
-					"songPos": 32275.17236154254,
-					"beat": 71,
-					"lane": 2
-				},
-				{
-					"uuid": "63e6fcf1-2fa6-4d89-9d30-cbd7b59e0f18",
-					"songPos": 32729.75225395863,
-					"beat": 72,
+					"uuid": "4fa37d23-78e2-4a67-88eb-e31fbd66b55a",
+					"songPos": 3182.0592469126445,
+					"beat": 7,
 					"lane": 4
 				},
 				{
-					"uuid": "b4da8df3-03fd-43d7-b7fa-477960a4cf97",
-					"songPos": 32729.75225395863,
-					"beat": 72,
+					"uuid": "a8418316-2a83-4c39-9654-8ac3ee42776e",
+					"songPos": 3409.349193120691,
+					"beat": 7.5,
+					"lane": 2
+				},
+				{
+					"uuid": "0fa83507-56cd-44a4-b9a5-0118b9fed369",
+					"songPos": 3636.6391393287367,
+					"beat": 8,
+					"lane": 1
+				},
+				{
+					"uuid": "0f1eec99-e4f3-4a9e-a6ef-8402f5f3429a",
+					"songPos": 3977.574058640806,
+					"beat": 8.75,
+					"lane": 1
+				},
+				{
+					"uuid": "488f24d7-9033-4327-a685-1b55a9efd588",
+					"songPos": 4318.508977952875,
+					"beat": 9.5,
+					"lane": 1
+				},
+				{
+					"uuid": "3855ccb5-a5be-461a-89ec-aa3d8d2d5f97",
+					"songPos": 4659.443897264944,
+					"beat": 10.25,
+					"lane": 1
+				},
+				{
+					"uuid": "71a8f42e-41de-4926-a887-787205b8fecb",
+					"songPos": 5000.378816577013,
+					"beat": 11,
+					"lane": 1
+				},
+				{
+					"uuid": "2b0fa8e2-d47d-4cd9-9124-3109af92e7aa",
+					"songPos": 5227.668762785059,
+					"beat": 11.5,
 					"lane": 3
 				},
 				{
-					"uuid": "ad307778-84e2-4858-b0cd-31d34da1982a",
-					"songPos": 33184.33214637472,
-					"beat": 73,
+					"uuid": "8ab06a86-2697-4974-9155-1e17b3804321",
+					"songPos": 5454.958708993106,
+					"beat": 12,
+					"lane": 4
+				},
+				{
+					"uuid": "9100c7f1-e424-4255-b0e9-ef5ff75ebf69",
+					"songPos": 5795.893628305174,
+					"beat": 12.75,
 					"lane": 1
 				},
 				{
-					"uuid": "bcba1c90-08a4-41c3-ac2c-014cb6dbb10a",
-					"songPos": 33638.91203879082,
-					"beat": 74,
-					"lane": 2
-				},
-				{
-					"uuid": "dd8e28e1-5ee6-4fff-80f0-2d9324f47006",
-					"songPos": 33941.96681566785,
-					"beat": 74.66667,
+					"uuid": "6a714ca1-003d-46ea-b295-bb05c7aaeec1",
+					"songPos": 6136.828547617243,
+					"beat": 13.5,
 					"lane": 1
 				},
 				{
-					"uuid": "110046c3-ecea-4dae-a454-428c5bf92e1a",
-					"songPos": 34093.49193120691,
-					"beat": 75,
-					"lane": 2
+					"uuid": "3bfc414d-4163-4c95-ae78-0bbb29695506",
+					"songPos": 6477.763466929312,
+					"beat": 14.25,
+					"lane": 4
 				},
 				{
-					"uuid": "9b0f88fc-ef35-4292-acee-d2731cc93617",
-					"songPos": 34396.546708083944,
-					"beat": 75.66667,
+					"uuid": "6fdb82e2-0f1e-4905-82dd-34a961a42728",
+					"songPos": 6818.698386241382,
+					"beat": 15,
 					"lane": 3
-				},
-				{
-					"uuid": "b6bfd9f7-8d1b-41d7-95b6-bfd4039e7769",
-					"songPos": 34548.071823623,
-					"beat": 76,
-					"lane": 1
-				},
-				{
-					"uuid": "d52aa48a-1a19-41e8-8da2-8bfbcc7fc15c",
-					"songPos": 34851.126600500036,
-					"beat": 76.66667,
-					"lane": 2
-				},
-				{
-					"uuid": "c4693a07-8a52-4543-b633-381091ade849",
-					"songPos": 35154.176831578145,
-					"beat": 77.33333,
-					"lane": 3
-				},
-				{
-					"uuid": "8117a6ed-6d01-42cf-8e8d-bdd0f3b5c175",
-					"songPos": 35305.70649291613,
-					"beat": 77.66667,
-					"lane": 2
-				},
-				{
-					"uuid": "9a66105d-3d6f-4978-b76d-25860138408b",
-					"songPos": 35305.70649291613,
-					"beat": 77.66667,
-					"lane": 1
 				}
 			],
 			"links": []
