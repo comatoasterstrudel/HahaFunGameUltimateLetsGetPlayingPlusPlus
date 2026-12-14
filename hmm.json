@@ -1,0 +1,52 @@
+{
+  "dependencies": [
+    {
+      "name": "cataclysm",
+      "type": "git",
+      "dir": null,
+      "ref": "main",
+      "url": "https://github.com/comatoasterstrudel/Cataclysm"
+    },
+    {
+      "name": "ctDialogueBox",
+      "type": "git",
+      "dir": null,
+      "ref": "main",
+      "url": "https://github.com/comatoasterstrudel/ctDialogueBox"
+    },
+    {
+      "name": "ctUtil",
+      "type": "git",
+      "dir": null,
+      "ref": "main",
+      "url": "https://github.com/comatoasterstrudel/ctUtil"
+    },
+    {
+      "name": "flixel",
+      "type": "haxelib",
+      "version": "6.2.0"
+    },
+    {
+      "name": "flixel-addons",
+      "type": "haxelib",
+      "version": "3.3.0"
+    },
+    {
+      "name": "hscript-iris",
+      "type": "git",
+      "dir": null,
+      "ref": "master",
+      "url": "https://github.com/comatoasterstrudel/hscript-iris"
+    },
+    {
+      "name": "hxcpp",
+      "type": "haxelib",
+      "version": "4.3.2"
+    },
+    {
+      "name": "openfl",
+      "type": "haxelib",
+      "version": "9.5.2"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://lime.openfl.org/project/1.0.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd">
+
+	<!-- _________________________ App  _________________________ -->
+	<app title="CtHaxeFlixelTemplate" file="CtHaxeFlixelTemplate" main="Main" version="0.0.1" company="HaxeFlixel" />
+	<app preloader="flixel.system.FlxPreloader" />
+	<set name="SWF_VERSION" value="11.8" />
+
+	<!-- _________________________ Window  _________________________ -->
+	<window width="640" height="480" fps="60" background="#000000" hardware="true" vsync="false" />
+	<window if="html5" resizable="true" />
+	<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" />
+	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0" />
+
+	<!-- _________________________ Paths  _________________________ -->
+	<set name="BUILD_DIR" value="export/debug" if="debug"/>
+	<set name="BUILD_DIR" value="export/release" unless="debug"/>
+	
+	<source path="source" />
+	<assets path="assets" />
+
+	<!-- _________________________ Haxelib  _________________________ -->
+	<haxelib name="flixel" />
+	<haxelib name="flixel-addons" />
+	<haxelib name="hscript-iris" />
+	<haxelib name="hxcpp" />
+	<haxelib name="openfl" />
+	<haxelib name="ctUtil" />
+	<haxelib name="ctDialogueBox" />
+	<haxelib name="cataclysm"/> 
+
+	<!-- _________________________ Haxedef  _________________________ -->
+	<haxedef name="FLX_NO_HEALTH" />
+	<haxedef name="FLX_NO_MOUSE" if="mobile" />
+	<haxedef name="FLX_NO_KEYBOARD" if="mobile" />
+	<haxedef name="FLX_NO_TOUCH" if="desktop" />
+	<haxedef name="FLX_NO_DEBUG" unless="debug" />
+	<haxedef name="NAPE_RELEASE_BUILD" unless="debug" />
+	<haxedef name="message.reporting" value="pretty" />
+</project>
