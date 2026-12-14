@@ -15,6 +15,8 @@ class Sparkle extends FlxSpriteGroup
             balls.push(ball);
         }
 
+        trace("poop");
+        
         kill();
     }
 

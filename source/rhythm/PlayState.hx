@@ -220,6 +220,11 @@ class PlayState extends FlxState
 		sparkles = new FlxTypedGroup<Sparkle>();
 		add(sparkles);
 
+		for(i in 0...16){
+			var sparkle = new Sparkle();
+			sparkles.add(sparkle);
+		}
+
 		// Finish up, make transition and make ready screen
 
 		transition = new Transition();
