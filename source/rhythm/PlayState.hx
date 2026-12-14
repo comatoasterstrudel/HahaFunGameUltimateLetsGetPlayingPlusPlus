@@ -65,7 +65,7 @@ class PlayState extends FlxState
 	 **/
 	function handleInput():Void{
 		for(lane in 0...Constants.lanes){
-			if(true){
+			if(CtControls.checkInput('lane${lane}', JUSTPRESSED)){
 				//find notes in range
 				var curTime:Float = songAudio.time;
 
@@ -76,7 +76,7 @@ class PlayState extends FlxState
 				for(note in notesInLane){
 					var noteSpr = getNoteSpriteFromNote(note);
 
-					if(noteSpr.pressed) continue;
+					if(!noteSpr.alive) continue;
 
 					var pureTime = Math.abs(note.time - curTime);
 					
@@ -123,7 +123,7 @@ class PlayState extends FlxState
 		//placeholder chart maker
 		notes = [];
 		var lane:Int = 0;
-		for(i in 0...8){
+		for(i in 0...300){
 			notes.push({time: 400 * i, lane: lane, type: "NORMAL"});
 			lane ++;
 			if(lane >= Constants.lanes){

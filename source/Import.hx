@@ -1,5 +1,7 @@
 import Constants;
 import ctUtil.CtUtil;
+import ctUtil.controls.CtControlData;
+import ctUtil.controls.CtControls;
 import ctUtil.graphic.CtSprite;
 import ctUtil.graphic.text.CtText;
 import ctUtil.sound.CtSound;
@@ -7,6 +9,7 @@ import flixel.FlxG;
 import flixel.FlxGame;
 import flixel.FlxState;
 import flixel.group.FlxSpriteGroup;
+import flixel.input.keyboard.FlxKey;
 import flixel.math.FlxMath;
 import flixel.sound.FlxSound;
 import flixel.util.FlxColor;

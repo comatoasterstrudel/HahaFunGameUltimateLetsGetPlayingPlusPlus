@@ -27,7 +27,7 @@ class ReadyScreen extends FlxSpriteGroup
     override function update(elapsed:Float):Void{
         super.update(elapsed);
 
-        if(FlxG.keys.justPressed.ENTER){
+        if(CtControls.checkInput("accept", JUSTPRESSED)){
             removeReady();
         }
     }
