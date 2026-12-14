@@ -1,5 +1,6 @@
 package rhythm;
 
+import flixel.util.FlxTimer;
 import rhythm.chart.ChartData;
 import rhythm.rating.RatingText;
 
@@ -22,8 +23,11 @@ class PlayState extends FlxState
 	var notes:Array<Note>;
 	var notesPerLane:Map<Int, Array<Note>>;
 
-	//Ready screen
-	var readyScreen:ReadyScreen;
+	//cameras and transition
+    var mainCamera:CtCamera;
+    var topCamera:CtCamera;
+
+	var transition:Transition;
 
 	public function new(?song:Null<String>):Void{
 		super();
@@ -33,6 +37,8 @@ class PlayState extends FlxState
 		}
 
 		this.song = song;
+		
+		initCameras();
 
 		loadSong();
 	}
@@ -42,10 +48,28 @@ class PlayState extends FlxState
 		positionNoteSprites();
 
 		if(status == PLAYING){
-			handleInput();
+			if(CtControls.checkInput("back", JUSTPRESSED)){
+				status = READY;
+				songAudio.stop();
+				transition.tranIn(1, function():Void{
+					FlxG.switchState(()->new MenuState());
+				});
+			} else {
+				handleInput();
+			}
 		}
 
 		super.update(elapsed);
+	}
+
+	function initCameras():Void{
+		mainCamera = new CtCamera();
+        mainCamera.bgColor = FlxColor.WHITE;
+        FlxG.cameras.add(mainCamera, true);
+
+        topCamera = new CtCamera();
+        topCamera.bgColor.alpha = 0;
+        FlxG.cameras.add(topCamera, false);
 	}
 
 	/**
@@ -161,7 +185,6 @@ class PlayState extends FlxState
 		
 		var chart = new ChartData(song);
 		notes = chart.notes ?? ChartData.generatePlaceholderChart();
-
 		notesPerLane = [];
 
 		for(note in notes){
@@ -182,19 +205,24 @@ class PlayState extends FlxState
 		ratingText = new RatingText();
 		add(ratingText);
 
-		// Finish up and make ready screen
-		readyScreen = new ReadyScreen(function():Void{
+		// Finish up, make transition and make ready screen
+
+		transition = new Transition();
+        transition.camera = topCamera;
+        add(transition);
+
+		transition.tranOut(1, function():Void{
 			startSong();
-		});
-		add(readyScreen);
-		
-		// Done!
-		status = READY;
+			
+			// Done!
+			status = READY;
+        });
 	}
 
 	function startSong():Void{
-		status = PLAYING;
-
-		songAudio.play();
+		new FlxTimer().start(Constants.startTimer, function(f):Void{
+			status = PLAYING;
+			songAudio.play();
+		});
 	}
 } 

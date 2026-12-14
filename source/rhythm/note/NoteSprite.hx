@@ -11,6 +11,6 @@ class NoteSprite extends CtSprite
 
         this.note = note;
 
-        createColorBlock(30, 30, FlxColor.WHITE);
+        createColorBlock(30, 30, FlxColor.BLACK);
     }
 }

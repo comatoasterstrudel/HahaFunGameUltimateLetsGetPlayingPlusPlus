@@ -33,6 +33,7 @@ class RatingText extends FlxSpriteGroup
             kill();
         } else {
             text.alpha = (timer / Constants.ratingTime);
+            bg.alpha = (timer / Constants.ratingTime) * .7;
         }
     }
 
@@ -42,11 +43,10 @@ class RatingText extends FlxSpriteGroup
         text.screenCenter();
         text.y += 200;
         
-        bg.setGraphicSize(text.width + 10, text.height + 10);
+        bg.setGraphicSize(text.width + 10, (text.height / 2) + 10);
         
         CtUtil.centerSpriteOnSprite(bg, text, true, true);
-
-        bg.alpha = text.alpha;
+        bg.y += text.height / 3;
 
         super.draw();
     }

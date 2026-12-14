@@ -8,6 +8,8 @@ class Constants
 
     public static final ratingTime:Float = 2;
     
+    public static final startTimer:Float = 1;
+
     // RULES
     public static final ratings:Map<Rating, RatingData> = [
         AMAZING => {percent: 1, text: "AMAZING!!"},
