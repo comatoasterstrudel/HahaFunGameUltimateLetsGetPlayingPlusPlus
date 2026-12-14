@@ -14,11 +14,10 @@ class RatingText extends FlxSpriteGroup
         add(bg);
 
         text = new CtText();
-        text.setFormat(Constants.font, 50, FlxColor.WHITE);
+        text.setFormat(Constants.font, 20, FlxColor.WHITE);
         text.lerpManager.lerpScaleX = true;
         text.lerpManager.lerpScaleY = true;
         text.lerpManager.targetScale.set(1,1);
-        text.antialiasing = false;
         add(text);
 
         kill();
@@ -43,10 +42,9 @@ class RatingText extends FlxSpriteGroup
         text.screenCenter();
         text.y += 200;
         
-        bg.setGraphicSize(text.width + 10, (text.height / 2) + 10);
+        bg.setGraphicSize(text.width + 10, text.height + 10);
         
         CtUtil.centerSpriteOnSprite(bg, text, true, true);
-        bg.y += text.height / 3;
 
         super.draw();
     }

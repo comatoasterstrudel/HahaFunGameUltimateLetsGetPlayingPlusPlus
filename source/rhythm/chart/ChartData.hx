@@ -7,16 +7,37 @@ class ChartData extends CtJsonLoader
     public function new(song:String):Void{
         super('assets/rhythm/songs/${song}/chart.json');
 
-        var chartNotes:Array<Dynamic> = cast data.charts[0].notes;
+        loadNotes();
+    }
 
-        // load notes 
-        if(chartNotes != null){
-            for(note in chartNotes){
-                notes.push({
-                    lane: Std.int(note.lane - 1),
-                    time: note.songPos,
-                    type: "NORMAL"
-                });
+    function loadNotes():Void{
+        if(data.charts != null){
+            var chartNotesBeatrice:Array<Dynamic> = data.charts[0].notes;
+
+            if(chartNotesBeatrice != null){ 
+                for(note in chartNotesBeatrice){
+                    notes.push({
+                        lane: Std.int(note.lane - 1),
+                        time: note.songPos,
+                        type: "NORMAL"
+                    });
+                }
+            }
+        }
+
+        if(data.notes != null){
+            var chartNotesModernFNF:Array<Dynamic> = data.notes.hard;
+
+            if(chartNotesModernFNF != null){ 
+                for(note in chartNotesModernFNF){
+                    if(note.d < 4){
+                        notes.push({
+                            lane: Std.int(FlxMath.bound(note.d, 0, Constants.lanes)),
+                            time: note.t,
+                            type: "NORMAL"
+                        });
+                    }
+                }
             }
         }
     }

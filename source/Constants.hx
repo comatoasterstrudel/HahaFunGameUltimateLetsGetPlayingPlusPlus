@@ -4,7 +4,7 @@ class Constants
 
     public static final defaultSong:String = "test";
 
-    public static final font:String = "assets/font/OSPixelSans.ttf";
+    public static final font:String = "assets/font/OpenDyslexic-Bold.otf";
 
     public static final ratingTime:Float = 2;
     

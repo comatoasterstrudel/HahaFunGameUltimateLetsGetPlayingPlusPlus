@@ -67,7 +67,7 @@ class MenuState extends FlxState
         var cursor = new CtSprite().createColorBlock(20, 20, FlxColor.BLACK);
         add(cursor);
 
-        menuManager.addCursor(cursor, 40, true, true);
+        menuManager.addCursor(cursor, 20, true, true);
     }
 
     function addMainMenu():Void{
@@ -98,7 +98,7 @@ class MenuState extends FlxState
 
         var i:Int = 2;
 
-        for(song in ["test", "antonymph"]){
+        for(song in ["test", "antonymph", "stresspicomix"]){
             menuOptions.push([{sprite: addText(song, i), cursorDirection: LEFT, clickFunction: function(f):Void{
                 menuManager.disable();
 
@@ -124,9 +124,8 @@ class MenuState extends FlxState
 
     function addText(text:String, i):CtText
     {
-        var text = new CtText(120, i * 80, text);
-        text.setFormat(Constants.font, 75, FlxColor.BLACK);
-        text.antialiasing = false;
+        var text = new CtText(60, i * 80, text);
+        text.setFormat(Constants.font, 30, FlxColor.BLACK);
         add(text);
 
         texts.push(text);
