@@ -9,6 +9,8 @@ class MenuState extends FlxState
     var logo:CtSprite;
     var bg:ReceptorBg;
 
+    var songtext:CtText;
+
     var transition:Transition;
 
     var mainCamera:CtCamera;
@@ -31,7 +33,15 @@ class MenuState extends FlxState
         logo.antialiasing = false;
         logo.screenCenter(Y);
         logo.x = FlxG.width - logo.width - 120;
+        logo.lerpManager.lerpAlpha = true;
+        logo.lerpManager.targetAlpha = 1;
+        logo.lerpManager.lerpSpeed = 11;
         add(logo);
+
+        songtext = new CtText();
+        songtext.setFormat(Constants.font, 25, FlxColor.BLACK, CENTER);
+        songtext.fieldWidth = 550;
+        add(songtext);
 
         bg = new ReceptorBg(0, 950, FlxColor.GRAY.getLightened(.5));
         add(bg);
@@ -64,6 +74,8 @@ class MenuState extends FlxState
     }
 
     function addMainMenu():Void{
+        logo.lerpManager.targetAlpha = 1;
+        
         clearTexts();
 
         var menuOptions:Array<Array<CtMenuOption>> = [];
@@ -83,11 +95,15 @@ class MenuState extends FlxState
     }
 
     function addSongsMenu():Void{
+        logo.lerpManager.targetAlpha = 0;
+
         clearTexts();
 
         var menuOptions:Array<Array<CtMenuOption>> = [];
 
-        menuOptions.push([{sprite: addText("back", 1), cursorDirection: LEFT, clickFunction: function(f):Void{
+        menuOptions.push([{sprite: addText("back", 1), cursorDirection: LEFT, hoverFunction: function(f):Void{
+            songtext.text = "";
+        }, clickFunction: function(f):Void{
             addMainMenu();
         }}]);
 
@@ -98,7 +114,10 @@ class MenuState extends FlxState
         for(song in list){
             var songData = new Song(song);
 
-            menuOptions.push([{sprite: addText(songData.info.name, i), cursorDirection: LEFT, clickFunction: function(f):Void{
+            menuOptions.push([{sprite: addText(songData.info.name, i), cursorDirection: LEFT, hoverFunction: function(f):Void{
+                songtext.text = '${songData.info.name}\nFrom: ${songData.info.from}\nComposed by: ${songData.info.composer}\nCharted by: ${songData.info.charter}';
+                CtUtil.centerSpriteOnSprite(songtext, logo, true, true);
+            }, clickFunction: function(f):Void{
                 menuManager.disable();
 
                 transition.tranIn(1, function():Void{

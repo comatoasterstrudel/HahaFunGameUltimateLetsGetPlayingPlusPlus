@@ -6,6 +6,7 @@ class SongInfo extends CtJsonLoader
     public var composer:String;
     public var charter:String;
     public var speed:Float;
+    public var from:String;
 
     public function new(id:String):Void{
         super('assets/rhythm/songs/${id}/info.json');
@@ -14,5 +15,6 @@ class SongInfo extends CtJsonLoader
         this.composer = data.composer ?? "";
         this.charter = data.charter ?? "";
         this.speed = data.speed ?? 1;
+        this.from = data.from ?? "";
     }
 }
