@@ -101,7 +101,7 @@ class MenuState extends FlxState
 
         var menuOptions:Array<Array<CtMenuOption>> = [];
 
-        menuOptions.push([{sprite: addText("back", 1), cursorDirection: LEFT, hoverFunction: function(f):Void{
+        menuOptions.push([{sprite: addText("Back", 1), cursorDirection: LEFT, hoverFunction: function(f):Void{
             songtext.text = "";
         }, clickFunction: function(f):Void{
             addMainMenu();
