@@ -85,7 +85,7 @@ class PlayState extends FlxState
 
 			CtUtil.centerSpriteOnSprite(noteSprite, receptor, true, false);
 	
-			var speed = 2;
+			var speed = songData.info.speed;
 
 			noteSprite.y = (receptor.y - ((songAudio.time - songDelay) - noteSprite.note.time) * (0.45 * FlxMath.roundDecimal(speed, 2)));
 

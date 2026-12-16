@@ -1,5 +1,6 @@
 {
     "name": "Stress (Pico Mix)",
     "composer": "Saruky",
-    "charter": "fabs, Spazkid"
+    "charter": "fabs, Spazkid",
+    "speed": 2.5
 }
