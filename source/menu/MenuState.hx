@@ -1,7 +1,5 @@
 package menu;
 
-import rhythm.receptorbg.ReceptorBg;
-
 class MenuState extends FlxState
 {
     var menuManager:CtMenuManager;
@@ -29,10 +27,10 @@ class MenuState extends FlxState
         topCamera.bgColor = FlxColor.TRANSPARENT;
         FlxG.cameras.add(topCamera, false);
 
-        logo = new CtSprite().createFromImage("assets/menu/logo.png");
+        logo = new CtSprite().createFromImage("assets/menu/logo.png", .4);
         logo.antialiasing = false;
         logo.screenCenter(Y);
-        logo.x = FlxG.width - logo.width - 200;
+        logo.x = FlxG.width - logo.width - 120;
         add(logo);
 
         bg = new ReceptorBg(0, 950, FlxColor.GRAY.getLightened(.5));
@@ -95,8 +93,12 @@ class MenuState extends FlxState
 
         var i:Int = 2;
 
-        for(song in ["test", "antonymph", "stresspicomix", "2hot"]){
-            menuOptions.push([{sprite: addText(song, i), cursorDirection: LEFT, clickFunction: function(f):Void{
+        var list = new SongList().songs;
+
+        for(song in list){
+            var songData = new Song(song);
+
+            menuOptions.push([{sprite: addText(songData.info.name, i), cursorDirection: LEFT, clickFunction: function(f):Void{
                 menuManager.disable();
 
                 transition.tranIn(1, function():Void{

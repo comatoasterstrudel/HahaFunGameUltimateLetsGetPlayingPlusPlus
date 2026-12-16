@@ -10,11 +10,13 @@ class Constants
     
     public static final startTimer:Float = 1.5;
 
+    public static final windowTitle = "Haha! Fun Game Ultimate! Let's.. Get.. Playing!!! ++";
+    
     // RULES
     public static final ratings:Map<Rating, RatingData> = [
         AMAZING => {percent: 1, text: "AMAZING!!"},
-        GOOD => {percent: .85, text: "GOOD"},
-        BAD => {percent: .65, text: "BAD"},
+        GOOD => {percent: .8, text: "GOOD"},
+        BAD => {percent: .6, text: "BAD"},
         TERRIBLE => {percent: 0, text: "TERRIBLE.."},
         MISS => {percent: -1, text: "MISS.."}
     ];

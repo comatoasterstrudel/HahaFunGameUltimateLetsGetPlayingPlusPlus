@@ -10,8 +10,6 @@ class InitState extends FlxState
         openfl.ui.Mouse.hide();
         FlxG.mouse.visible = false;
         
-        FlxG.autoPause = false;
-
         initControls();
 
         // switch to playstate, heh.

@@ -37,4 +37,7 @@ import rhythm.rating.RatingData;
 import rhythm.rating.RatingText;
 import rhythm.receptor.ReceptorSprite;
 import rhythm.receptor.Receptors;
+import rhythm.receptorbg.ReceptorBg;
+import rhythm.songs.Song;
+import rhythm.songs.SongList;
 import rhythm.sparkle.Sparkle;

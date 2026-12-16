@@ -1,13 +1,12 @@
 package rhythm;
 
-import rhythm.receptorbg.ReceptorBg;
-
 class PlayState extends FlxState
 {
 	var status:PlayStatus;
 
 	// Current song id
 	var song:String;
+	var songData:Song;
 
 	// UI STUFF
 	var receptorBg:ReceptorBg;
@@ -42,10 +41,14 @@ class PlayState extends FlxState
 		}
 
 		this.song = song;
-		
+
+		songData = new Song(song);
+
 		initCameras();
 
 		loadSong();
+
+		FlxG.stage.window.title = songData.info.name + " - " + Constants.windowTitle;
 	}
 
 	override public function update(elapsed:Float)
@@ -205,8 +208,7 @@ class PlayState extends FlxState
 
 		// Load notes
 		
-		var chart = new ChartData(song);
-		notes = chart.notes ?? ChartData.generatePlaceholderChart();
+		notes = songData.chart.notes ?? ChartData.generatePlaceholderChart();
 		notesPerLane = [];
 
 		for(note in notes){
@@ -260,10 +262,11 @@ class PlayState extends FlxState
 
 	function leaveSong():Void{
 		status = READY;
-		songTween.cancel();
+		if(songTween != null) songTween.cancel();
 		songAudio.stop();
 		transition.tranIn(1, function():Void{
 			FlxG.switchState(()->new MenuState());
 		});
+		FlxG.stage.window.title = Constants.windowTitle;
 	}
 } 
