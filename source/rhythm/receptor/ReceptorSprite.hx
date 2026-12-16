@@ -2,6 +2,8 @@ package rhythm.receptor;
 
 class ReceptorSprite extends CtSprite
 {
+    public var lane:Int;
+    
     public function new(lane:Int):Void{
         super(0, 50);
 
@@ -9,5 +11,7 @@ class ReceptorSprite extends CtSprite
 
         FlxSpriteUtil.drawCircle(this, -1, -1, -1, FlxColor.GRAY.getDarkened(.7));
         FlxSpriteUtil.drawCircle(this, -1, -1, 25, FlxColor.WHITE);
+        
+        this.lane = lane;
     }
 }

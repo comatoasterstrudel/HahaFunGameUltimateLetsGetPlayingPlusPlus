@@ -80,12 +80,12 @@ class MenuState extends FlxState
 
         var menuOptions:Array<Array<CtMenuOption>> = [];
 
-        menuOptions.push([{sprite: addText("start", 1), cursorDirection: LEFT, clickFunction: function(f):Void{
+        menuOptions.push([{sprite: addText("Start", 1), cursorDirection: LEFT, clickFunction: function(f):Void{
             addSongsMenu();    
         }}]);
 
         #if windows
-        menuOptions.push([{sprite: addText("quit", 2), cursorDirection: LEFT, clickFunction: function(f):Void{
+        menuOptions.push([{sprite: addText("Quit", 2), cursorDirection: LEFT, clickFunction: function(f):Void{
             Sys.exit(1);
         }}]);
         #end

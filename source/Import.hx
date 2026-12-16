@@ -35,6 +35,7 @@ import rhythm.note.NoteSprite;
 import rhythm.rating.Rating;
 import rhythm.rating.RatingData;
 import rhythm.rating.RatingText;
+import rhythm.receptor.ReceptorGlow;
 import rhythm.receptor.ReceptorSprite;
 import rhythm.receptor.Receptors;
 import rhythm.receptorbg.ReceptorBg;

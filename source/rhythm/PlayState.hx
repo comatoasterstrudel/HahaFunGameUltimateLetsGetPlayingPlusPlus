@@ -10,6 +10,7 @@ class PlayState extends FlxState
 
 	// UI STUFF
 	var receptorBg:ReceptorBg;
+	var receptorGlows:Array<ReceptorGlow> = [];
 	var receptors:Receptors;
 	var noteGroup:FlxTypedSpriteGroup<NoteSprite>;
 	var ratingText:RatingText;
@@ -175,6 +176,7 @@ class PlayState extends FlxState
 		
 		if(rating == MISS || rating == BAD || rating == TERRIBLE){
 			combo = 0;
+			receptorGlows[receptor.lane].glow();
 		} else {
 			combo ++;
 		}
@@ -194,6 +196,13 @@ class PlayState extends FlxState
 		add(receptorBg);
 
 		receptors = new Receptors(4);
+
+		for(receptor in receptors.receptors){
+			var glow = new ReceptorGlow(receptor);
+			add(glow);
+			receptorGlows.push(glow);
+		}
+
 		add(receptors);
 
 		noteGroup = new FlxTypedSpriteGroup<NoteSprite>();
