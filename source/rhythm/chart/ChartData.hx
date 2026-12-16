@@ -3,11 +3,14 @@ package rhythm.chart;
 class ChartData extends CtJsonLoader
 {
     public var notes:Array<Note> = [];
+    public var maxScore:Int;
 
     public function new(song:String):Void{
         super('assets/rhythm/songs/${song}/chart.json');
 
         loadNotes();
+
+        maxScore = notes.length * Constants.ratings.get(AMAZING).score;
     }
 
     function loadNotes():Void{

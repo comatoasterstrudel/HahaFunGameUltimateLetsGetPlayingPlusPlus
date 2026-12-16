@@ -14,11 +14,11 @@ class Constants
     
     // RULES
     public static final ratings:Map<Rating, RatingData> = [
-        AMAZING => {percent: 1, text: "AMAZING!!"},
-        GOOD => {percent: .8, text: "GOOD"},
-        BAD => {percent: .6, text: "BAD"},
-        TERRIBLE => {percent: 0, text: "TERRIBLE.."},
-        MISS => {percent: -1, text: "MISS.."}
+        AMAZING => {percent: 1, text: "AMAZING!!", score: 1000},
+        GOOD => {percent: .8, text: "GOOD", score: 800},
+        BAD => {percent: .6, text: "BAD", score: 400},
+        TERRIBLE => {percent: .2, text: "TERRIBLE..", score: 100},
+        MISS => {percent: -1, text: "MISS..", score: 0}
     ];
 
     public static final hitWindow:Float = 150; // in ms

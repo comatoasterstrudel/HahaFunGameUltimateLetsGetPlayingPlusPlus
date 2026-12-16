@@ -1,5 +1,7 @@
 package rhythm;
 
+import rhythm.results.ResultsPage;
+
 class PlayState extends FlxState
 {
 	var status:PlayStatus;
@@ -31,8 +33,13 @@ class PlayState extends FlxState
     var topCamera:CtCamera;
 	var transition:Transition;
 
-	// Combo
+	// Scoring
 	var combo:Int = 0;
+	var score:Int = 0;
+	var ratingCount:Map<Rating, Int>;
+
+	// Results
+	var results:ResultsPage;
 
 	public function new(?song:Null<String>):Void{
 		super();
@@ -181,7 +188,11 @@ class PlayState extends FlxState
 			combo ++;
 		}
 
+		score += ratingData.score;
+
 		ratingText.doAnim(ratingData.text + '\nx ${combo}');
+
+		ratingCount.set(rating, ratingCount.get(rating) + 1);
 	}
 
 	/**
@@ -211,7 +222,7 @@ class PlayState extends FlxState
 		// Load audio
 		songAudio = CtSound.loadEmbedded('assets/rhythm/songs/${song}/song.ogg');
 		songAudio.onComplete = function():Void{
-			leaveSong();
+			endSong();
 		};
 		FlxG.sound.list.add(songAudio);
 
@@ -237,6 +248,11 @@ class PlayState extends FlxState
 		// Make rating text
 		ratingText = new RatingText();
 		add(ratingText);
+ 
+		ratingCount = [];
+		for(rating => ratingData in Constants.ratings){
+			ratingCount.set(rating, 0);
+		}
 
 		sparkles = new FlxTypedGroup<Sparkle>();
 		add(sparkles);
@@ -245,6 +261,9 @@ class PlayState extends FlxState
 			var sparkle = new Sparkle();
 			sparkles.add(sparkle);
 		}
+
+		results = new ResultsPage(receptorBg.bg, songData);
+		add(results);
 
 		// Finish up, make transition and make ready screen
 
@@ -266,6 +285,22 @@ class PlayState extends FlxState
 			songAudio.play();
 
 			songTween = FlxTween.tween(this, {visualTime: songAudio.length}, songAudio.length / 1000);
+		});
+	}
+
+	function endSong():Void{
+		status = READY;
+
+		for(receptor in receptors.receptors){
+			FlxTween.tween(receptor, {alpha: 0}, 1);
+		}
+
+		new FlxTimer().start(1.3, function(f):Void{
+			results.updateResults(score, ratingCount);
+			results.open();
+			results.finishSignal.add(function():Void{
+				leaveSong();
+			});
 		});
 	}
 
