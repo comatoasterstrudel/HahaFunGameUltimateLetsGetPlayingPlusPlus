@@ -115,7 +115,7 @@ class MenuState extends FlxState
             var songData = new Song(song);
 
             menuOptions.push([{sprite: addText(songData.info.name, i), cursorDirection: LEFT, hoverFunction: function(f):Void{
-                songtext.text = '${songData.info.name}\nFrom: ${songData.info.from}\nComposed by: ${songData.info.composer}\nCharted by: ${songData.info.charter}';
+                songtext.text = '${songData.info.name}\nFrom: ${songData.info.from}\n\nComposed by: ${songData.info.composer}\n\nCharted by: ${songData.info.charter}';
                 CtUtil.centerSpriteOnSprite(songtext, logo, true, true);
             }, clickFunction: function(f):Void{
                 menuManager.disable();
@@ -144,6 +144,10 @@ class MenuState extends FlxState
     {
         var text = new CtText(60, i * 80, text);
         text.setFormat(Constants.font, 30, FlxColor.BLACK);
+        while(text.width > 350){
+            text.scale.x -= 0.001;
+            text.updateHitbox();
+        }
         text.x = bg.bg.x + (bg.bg.width / 2 + ((bg.bg.width / 2) / 2)) - text.width / 2;
         add(text);
 
