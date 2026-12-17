@@ -14,7 +14,7 @@ class SongInfo extends CtJsonLoader
         this.name = data.name ?? id;
         this.composer = data.composer ?? "";
         this.charter = data.charter ?? "";
-        this.speed = data.speed ?? 1;
+        this.speed = data.speed == null ? 1 : data.speed;
         this.from = data.from ?? "";
     }
 }
